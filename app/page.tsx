@@ -83,7 +83,7 @@ function App() {
   const [selected, setSelected] = useState(properties[0]);
   const [address, setAddress] = useState("서울시 관악구 대학동 00빌라 302호");
   const [deposit, setDeposit] = useState("18000");
-  const [searchResults, setSearchResults] = useState([]);
+  const [searchResults, setSearchResults] = useState<any[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [searchError, setSearchError] = useState("");
 
@@ -95,7 +95,7 @@ function App() {
       const data = await response.json();
       if (!response.ok) throw new Error(data?.message || "검색에 실패했습니다.");
       setSearchResults(data.items || []);
-    } catch (error) {
+    } catch (error: any) {
       setSearchError(error.message || "검색 중 오류가 발생했습니다.");
       setSearchResults([
         { name: "관악구 대학동 다가구", type: "단독/다가구", deposit: "18,000", monthlyRent: "0", area: "29.7", floor: "3", date: "2026.05", risk: "주의" },
