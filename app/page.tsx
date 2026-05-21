@@ -72,7 +72,7 @@ const tabs = [
   { key: "mypage", label: "MY", icon: User },
 ];
 
-function scoreStyle(score) {
+function scoreStyle(score: number) {
   if (score >= 80) return "bg-blue-50 text-blue-700 ring-blue-100";
   if (score >= 60) return "bg-amber-50 text-amber-700 ring-amber-100";
   return "bg-red-50 text-red-700 ring-red-100";
