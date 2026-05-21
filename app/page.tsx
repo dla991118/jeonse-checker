@@ -401,16 +401,23 @@ function App() {
 
               <section className="space-y-3">
                 {[
-                  [Lock, "개인정보 및 보안"],
-                  [Globe2, "언어 설정"],
-                  [MessageCircle, "고객센터"],
-                  [FileText, "이용약관 및 고지사항"],
-                ].map(([Icon, label]) => (
-                  <button key={label} className="flex w-full items-center justify-between rounded-2xl bg-slate-50 px-4 py-4">
-                    <span className="flex items-center gap-3 font-bold"><Icon className="h-5 w-5 text-blue-600" />{label}</span>
-                    <ChevronRight className="h-5 w-5 text-slate-400" />
-                  </button>
-                ))}
+                  { icon: Lock, label: "개인정보 및 보안" },
+                  { icon: Globe2, label: "언어 설정" },
+                  { icon: MessageCircle, label: "고객센터" },
+                  { icon: FileText, label: "이용약관 및 고지사항" },
+                ].map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <button key={item.label} className="flex w-full items-center justify-between rounded-2xl bg-slate-50 px-4 py-4">
+                      <span className="flex items-center gap-3 font-bold">
+                        <Icon className="h-5 w-5 text-blue-600" />
+                        {item.label}
+                       </span>
+                       <ChevronRight className="h-5 w-5 text-slate-400" />
+                     </button>
+                   );
+                 })}
               </section>
             </motion.div>
           )}
